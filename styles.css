@@ -12,6 +12,8 @@
   --card: #fffdfa;
   --card-selected: #ffe8a3;
   --turn-glow: rgba(255, 211, 92, 0.55);
+  --card-width: 68px;
+  --card-height: 96px;
 }
 
 * {
@@ -32,10 +34,12 @@ button {
   border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: 999px;
   padding: 10px 18px;
+  min-height: 44px;
   font: inherit;
   cursor: pointer;
   color: var(--ink);
   background: linear-gradient(180deg, #fff6d7, #e8ca78);
+  touch-action: manipulation;
 }
 
 button:disabled {
@@ -49,6 +53,8 @@ button:disabled {
   gap: 20px;
   min-height: 100vh;
   padding: 20px;
+  max-width: 1320px;
+  margin: 0 auto;
 }
 
 .topbar,
@@ -65,6 +71,8 @@ button:disabled {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
   padding: 20px 24px;
   background: rgba(17, 35, 27, 0.35);
   color: #fff4d4;
@@ -108,6 +116,11 @@ button:disabled {
   display: flex;
   justify-content: space-between;
   gap: 16px;
+}
+
+.status-row strong {
+  text-align: right;
+  word-break: break-word;
 }
 
 .status-row span {
@@ -174,6 +187,12 @@ button:disabled {
   gap: 12px;
 }
 
+.bid-controls button,
+.controls button,
+.actions button {
+  flex: 1 1 140px;
+}
+
 .table-board {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -230,8 +249,8 @@ button:disabled {
 }
 
 .card {
-  width: 68px;
-  height: 96px;
+  width: var(--card-width);
+  height: var(--card-height);
   border-radius: 12px;
   border: 1px solid rgba(0, 0, 0, 0.12);
   background: var(--card);
@@ -318,19 +337,174 @@ button:disabled {
 @media (max-width: 900px) {
   .table {
     grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 14px;
   }
 
   .opponents {
     grid-template-columns: 1fr;
   }
 
-  .card {
-    width: 60px;
-    height: 88px;
+  .table-board {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --card-width: 54px;
+    --card-height: 78px;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .table {
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .topbar,
+  .status-panel,
+  .center-stage,
+  .player-panel {
+    border-radius: 16px;
+  }
+
+  .topbar,
+  .status-panel,
+  .center-stage,
+  .player-panel {
+    padding: 14px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .topbar h1 {
+    font-size: 28px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .status-panel {
+    order: 5;
+  }
+
+  .opponents {
+    order: 4;
+    gap: 12px;
+  }
+
+  .center-stage {
+    order: 2;
+    gap: 14px;
+  }
+
+  .human-panel {
+    order: 3;
+  }
+
+  .turn-banner {
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .status-row {
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .player-head,
+  .status-row {
+    flex-wrap: wrap;
+  }
+
+  .player-head h2 {
+    font-size: 18px;
+  }
+
+  .center-play,
+  .played-cards,
+  .hand {
+    min-height: 74px;
+    border-radius: 14px;
+    padding: 10px;
+  }
+
+  .center-play,
+  .played-cards {
+    gap: 6px;
   }
 
   .table-board {
-    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .board-cards {
+    min-height: 88px;
+  }
+
+  .hand {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 0;
+    overflow-x: auto;
+    overflow-y: visible;
+    padding-top: 18px;
+    padding-bottom: 14px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .hand .card {
+    flex: 0 0 auto;
+    margin-left: -14px;
+  }
+
+  .hand .card:first-child {
+    margin-left: 0;
+  }
+
+  .hand .card.selected {
+    transform: translateY(-10px);
+  }
+
+  .card {
+    border-radius: 10px;
+    padding: 6px 7px;
+  }
+
+  .card-rank {
+    font-size: 18px;
+  }
+
+  .card-suit {
+    font-size: 14px;
+  }
+
+  .card-name {
+    font-size: 10px;
+  }
+
+  .controls,
+  .bid-controls {
+    gap: 8px;
+  }
+
+  .controls button,
+  .bid-controls button,
+  .actions button {
+    flex: 1 1 calc(50% - 8px);
+    padding: 10px 12px;
+  }
+
+  .log-text {
+    max-height: 120px;
   }
 }
 

@@ -250,6 +250,14 @@ function renderBidControls(current) {
   }
 }
 
+function toggleCardSelection(cardId) {
+  if (selectedIds.has(cardId)) {
+    selectedIds.delete(cardId);
+  } else {
+    selectedIds.add(cardId);
+  }
+}
+
 function renderHand(current) {
   const hand = current.players[0].hand;
   els.hand.replaceChildren();
@@ -258,6 +266,14 @@ function renderHand(current) {
     button.type = "button";
     button.className = `card ${card.color}${card.rank >= 16 ? " card-joker" : ""}${selectedIds.has(card.id) ? " selected" : ""}`;
     button.dataset.cardId = card.id;
+    button.addEventListener("click", () => {
+      if (dragVisitedIds.size > 1) {
+        dragVisitedIds.clear();
+        return;
+      }
+      toggleCardSelection(card.id);
+      renderHand(state());
+    });
     button.addEventListener("mousedown", (event) => {
       if (event.button !== 0) {
         return;
