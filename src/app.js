@@ -13,6 +13,7 @@ let trackedTurnKey = "";
 let turnDeadline = 0;
 const TURN_LIMIT_MS = 15000;
 let aiDelayTimerId = null;
+const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
 
 const els = {
   phase: document.querySelector("#phase-text"),
@@ -266,31 +267,30 @@ function renderHand(current) {
     button.type = "button";
     button.className = `card ${card.color}${card.rank >= 16 ? " card-joker" : ""}${selectedIds.has(card.id) ? " selected" : ""}`;
     button.dataset.cardId = card.id;
-    button.addEventListener("click", () => {
-      if (dragVisitedIds.size > 1) {
-        dragVisitedIds.clear();
-        return;
-      }
-      toggleCardSelection(card.id);
-      renderHand(state());
-    });
-    button.addEventListener("mousedown", (event) => {
-      if (event.button !== 0) {
-        return;
-      }
-      dragSelecting = true;
-      dragVisitedIds = new Set();
-      dragMode = selectedIds.has(card.id) ? "remove" : "add";
-      applyDragSelection(card.id, button);
-      button.classList.add("dragging");
-      event.preventDefault();
-    });
-    button.addEventListener("mouseenter", () => {
-      if (!dragSelecting) {
-        return;
-      }
-      applyDragSelection(card.id, button);
-    });
+    if (isCoarsePointer) {
+      button.addEventListener("click", () => {
+        toggleCardSelection(card.id);
+        renderHand(state());
+      });
+    } else {
+      button.addEventListener("mousedown", (event) => {
+        if (event.button !== 0) {
+          return;
+        }
+        dragSelecting = true;
+        dragVisitedIds = new Set();
+        dragMode = selectedIds.has(card.id) ? "remove" : "add";
+        applyDragSelection(card.id, button);
+        button.classList.add("dragging");
+        event.preventDefault();
+      });
+      button.addEventListener("mouseenter", () => {
+        if (!dragSelecting) {
+          return;
+        }
+        applyDragSelection(card.id, button);
+      });
+    }
     button.append(...makeCard(card).childNodes);
     els.hand.appendChild(button);
   }
