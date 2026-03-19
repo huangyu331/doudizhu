@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>斗地主</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="table">
+    <header class="topbar">
+      <div>
+        <h1>斗地主</h1>
+        <p class="subtitle">单机网页版，含抢地主、出牌校验、基础 AI 与结算。</p>
+      </div>
+      <div class="actions">
+        <button id="restart-btn" type="button">重新开始</button>
+      </div>
+    </header>
+
+    <section class="status-panel">
+      <div class="turn-banner" id="turn-banner">等待发牌</div>
+      <div class="status-row">
+        <span>阶段</span>
+        <strong id="phase-text">准备中</strong>
+      </div>
+      <div class="status-row">
+        <span>当前行动</span>
+        <strong id="turn-text">-</strong>
+      </div>
+      <div class="status-row">
+        <span>上一手</span>
+        <strong id="last-play-text">暂无</strong>
+      </div>
+      <div class="status-row">
+        <span>地主</span>
+        <strong id="landlord-text">待定</strong>
+      </div>
+      <div class="status-row">
+        <span>底牌</span>
+        <strong id="kitty-text">?? ?? ??</strong>
+      </div>
+      <div class="status-row log-box">
+        <span>日志</span>
+        <div id="log-text" class="log-text"></div>
+      </div>
+    </section>
+
+    <section class="opponents">
+      <article class="player-panel opponent-panel" id="left-player-panel">
+        <div class="player-head">
+          <h2><span class="turn-indicator" id="left-turn-indicator">⏰</span><span id="left-player-name">电脑 A</span></h2>
+          <span id="left-role">农民</span>
+        </div>
+        <p class="card-count">剩余 <strong id="left-card-count">17</strong> 张</p>
+      </article>
+
+      <article class="player-panel opponent-panel" id="right-player-panel">
+        <div class="player-head">
+          <h2><span class="turn-indicator" id="right-turn-indicator">⏰</span><span id="right-player-name">电脑 B</span></h2>
+          <span id="right-role">农民</span>
+        </div>
+        <p class="card-count">剩余 <strong id="right-card-count">17</strong> 张</p>
+      </article>
+    </section>
+
+    <section class="center-stage">
+      <div class="center-play" id="center-play">等待发牌</div>
+      <div class="table-board">
+        <div class="table-slot" id="left-table-slot">
+          <div class="table-slot-name" id="left-table-name">电脑 A</div>
+          <div class="played-cards board-cards" id="left-played-cards"></div>
+        </div>
+        <div class="table-slot" id="human-table-slot">
+          <div class="table-slot-name" id="human-table-name">农民</div>
+          <div class="played-cards board-cards" id="human-played-cards"></div>
+        </div>
+        <div class="table-slot" id="right-table-slot">
+          <div class="table-slot-name" id="right-table-name">电脑 B</div>
+          <div class="played-cards board-cards" id="right-played-cards"></div>
+        </div>
+      </div>
+      <div class="bid-controls" id="bid-controls"></div>
+    </section>
+
+    <section class="player-panel human-panel" id="human-player-panel">
+      <div class="player-head">
+        <h2><span class="turn-indicator" id="human-turn-indicator">⏰</span>你</h2>
+        <span id="human-role">农民</span>
+      </div>
+      <p class="card-count">剩余 <strong id="human-card-count">17</strong> 张</p>
+      <div class="controls" id="play-controls">
+        <button id="play-btn" type="button">出牌</button>
+        <button id="pass-btn" type="button">不出</button>
+        <button id="hint-btn" type="button">提示</button>
+      </div>
+      <div class="hand" id="hand"></div>
+    </section>
+  </div>
+
+  <script type="module" src="./src/app.js?v=20260319-6"></script>
+</body>
+</html>
